@@ -4,7 +4,7 @@
 //SCS3/150448/2025 - Teddy Ngugi Nderitu
 
 #include <stdio.h>
-#include <string.h> //we need this so we can use the strcpy function when setting the invite status
+#include <string.h>
 
 typedef struct{
     int inviteID;
@@ -15,7 +15,7 @@ typedef struct{
     char residentName[50];
     char houseNo[10];
 
-    char status[100]; // PENDING CHECKED IN OR CHECKED OUT
+    char status[100];
 }Invite ;
 
 #define MAX_INVITES 50 //There can only be a certain number of visitors at a time.
@@ -26,7 +26,6 @@ void createInvite() {
     int inviteCount = 0;
     FILE *fpointer;
 
-    //load existing ivites first
     fpointer = fopen("invites.txt", "r");
     if (fpointer != NULL) {
         while (fscanf(fpointer, "%d|%49[^|]|%14[^|]|%49[^|]|%9[^|]|%99s\n",
@@ -35,22 +34,19 @@ void createInvite() {
                       invites[inviteCount].visitorID,
                       invites[inviteCount].residentName,
                       invites[inviteCount].houseNo,
-                      invites[inviteCount].status) != EOF) { //EOF is used to check if there is data stored in a single line, if so, we add 1 to the invite count
+                      invites[inviteCount].status) != EOF) {
             inviteCount++;
         }
         fclose(fpointer);
     }
 
-    //check if the invite count has not yet reached maximum invites
     if (inviteCount >= MAX_INVITES) {
         printf("Maximum number of invites reached.\n");
         return;
     }
 
-    // Generate invite id
-    invites[inviteCount].inviteID = inviteCount + 1; //here we are adding 1 because the invite count starts at 0 so we add 1 to make the first ID 1
+    invites[inviteCount].inviteID = inviteCount + 1; 
 
-    // Input the details
     printf("Enter resident name: ");
     scanf("%s", invites[inviteCount].residentName);
 
@@ -63,11 +59,9 @@ void createInvite() {
     printf("Enter visitor ID: ");
     scanf("%s", invites[inviteCount].visitorID);
 
-    // set status to pending
     strcpy(invites[inviteCount].status, "PENDING");
 
-    //Save the invite in invites.txt
-    fpointer = fopen("invites.txt", "a"); //here we use a to append data into the already existing file
+    fpointer = fopen("invites.txt", "a");
     if (fpointer == NULL) {
         printf("Error opening file.\n");
         return;
@@ -90,8 +84,8 @@ void createInvite() {
 
 void viewPendingInvites(){
     FILE *fpointer;
-    Invite temp;//temporary to hold data from file for filtering
-    int found=0;//to track if records were found
+    Invite temp;
+    int found=0;
 
     //Open the invite file  in read mode
     fpointer=fopen("invites.txt","r");
@@ -252,7 +246,7 @@ int main(){
 //SCS3/150448/2025 - Teddy Ngugi Nderitu
 
 #include <stdio.h>
-#include <string.h> //we need this so we can use the strcpy function when setting the invite status
+#include <string.h>
 
 typedef struct{
     int inviteID;
@@ -283,22 +277,20 @@ void createInvite() {
                       invites[inviteCount].visitorID,
                       invites[inviteCount].residentName,
                       invites[inviteCount].houseNo,
-                      invites[inviteCount].status) != EOF) { //EOF is used to check if there is data stored in a single line, if so, we add 1 to the invite count
+                      invites[inviteCount].status) != EOF) {
             inviteCount++;
         }
         fclose(fpointer);
     }
 
-    //check if the invite count has not yet reached maximum invites
     if (inviteCount >= MAX_INVITES) {
         printf("Maximum number of invites reached.\n");
         return;
     }
 
     // Generate invite id
-    invites[inviteCount].inviteID = inviteCount + 1; //here we are adding 1 because the invite count starts at 0 so we add 1 to make the first ID 1
+    invites[inviteCount].inviteID = inviteCount + 1;
 
-    // Input the details
     printf("Enter resident name: ");
     scanf("%s", invites[inviteCount].residentName);
 
@@ -314,8 +306,7 @@ void createInvite() {
     // set status to pending
     strcpy(invites[inviteCount].status, "PENDING");
 
-    //Save the invite in invites.txt
-    fpointer = fopen("invites.txt", "a"); //here we use a to append data into the already existing file
+    fpointer = fopen("invites.txt", "a");
     if (fpointer == NULL) {
         printf("Error opening file.\n");
         return;
@@ -331,17 +322,15 @@ void createInvite() {
 
     fclose(fpointer);
 
-    //CONFIRMATION!!!
     printf("Invite created successfully. Invite ID: %d\n",
            invites[inviteCount].inviteID);
 }
 
 void viewPendingInvites(){
     FILE *fpointer;
-    Invite temp;//temporary to hold data from file for filtering
-    int found=0;//to track if records were found
+    Invite temp;
+    int found=0;
 
-    //Open the invite file  in read mode
     fpointer=fopen("invites.txt","r");
 
     if(fpointer==NULL){
@@ -349,19 +338,15 @@ void viewPendingInvites(){
         return;
     }
     printf("\n----PENDING VISITOR INVITES----\n");
-    //read line by line
     while (fscanf(fpointer, "%d|%49[^|]|%14[^|]|%49[^|]|%9[^|]|%99s\n",&temp.inviteID,temp.visitorName,temp.visitorID,temp.residentName,temp.houseNo,temp.status)!=EOF){
-       //only show if status is pending
        if(strcmp(temp.status,"PENDING")==0){
             printf("\nID:%d \nVisitor:%s \nResident:%s\nHouse Number: %s\nStatus: %s\n",temp.inviteID, temp.visitorName, temp.residentName, temp.houseNo, temp.status);
             found=1;
         }
     }
-    //notify if nothing was found
     if(found==0){
         printf("There are no pending invites at this time\n");
     }
-    //close file
     fclose(fpointer);
 }
 
@@ -496,3 +481,4 @@ int main(){
 
 //GITHUB LINK
 //https://github.com/Cyril-UON/group_project
+
